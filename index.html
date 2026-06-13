@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="AI Language Translator tool supporting text-to-speech, powered by APIs.">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-language"></i>
+                <h1>Neural<span>Translate</span></h1>
+            </div>
+            <p>Break the language barrier with AI-powered translation</p>
+        </header>
+
+        <main class="translator-container">
+            <div class="panel source-panel">
+                <div class="panel-header">
+                    <select id="source-lang" class="lang-select"></select>
+                    <div class="panel-actions">
+                        <button class="icon-btn" id="speak-source" aria-label="Text to Speech"><i class="fa-solid fa-volume-high"></i></button>
+                        <button class="icon-btn" id="copy-source" aria-label="Copy Text"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+                <textarea id="source-text" placeholder="Enter text to translate..." spellcheck="false"></textarea>
+                <div class="panel-footer">
+                    <div class="char-count"><span id="char-count-val">0</span> / 500</div>
+                    <button id="clear-btn" class="text-btn"><i class="fa-solid fa-xmark"></i> Clear</button>
+                </div>
+            </div>
+
+            <div class="swap-container">
+                <button id="swap-btn" aria-label="Swap Languages"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+            </div>
+
+            <div class="panel target-panel">
+                <div class="panel-header">
+                    <select id="target-lang" class="lang-select"></select>
+                    <div class="panel-actions">
+                        <button class="icon-btn" id="speak-target" aria-label="Text to Speech"><i class="fa-solid fa-volume-high"></i></button>
+                        <button class="icon-btn" id="copy-target" aria-label="Copy Text"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+                <div class="loader-container hidden" id="loader">
+                    <div class="spinner"></div>
+                </div>
+                <textarea id="target-text" placeholder="Translation will appear here..." readonly spellcheck="false"></textarea>
+                <div class="panel-footer">
+                    <div class="status-msg" id="status-msg"></div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="translate-action">
+            <button id="translate-btn" class="primary-btn">
+                <span>Translate Text</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">Copied to clipboard!</div>
+    
+    <script src="languages.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
